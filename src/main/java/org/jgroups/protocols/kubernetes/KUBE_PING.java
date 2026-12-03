@@ -247,7 +247,7 @@ public class KUBE_PING extends Discovery {
                 // before WildFly can respond to http readiness probe.
                 hosts.stream()
                         .filter(p -> p.getPodGroup() == null)
-                        .forEach(p -> log.warn("Pod %s doesn't have group assigned. Impossible to reliably determine pod group during Rolling Update."));
+                        .forEach(p -> log.warn("Pod %s doesn't have group assigned. Impossible to reliably determine pod group during Rolling Update.", p.getName()));
 
                 String senderPodGroup = hosts.stream()
                       .filter(pod -> senderIp.contains(pod.getIp()))
