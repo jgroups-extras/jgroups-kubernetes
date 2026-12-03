@@ -150,10 +150,13 @@ public final class Utils {
      * Sanitizes a map of HTTP headers - all entries where the key equals "Authorization" (case-insensitive) are
      * overridden to mask the original authorization data.
      *
-     * @param headers HTTP header map
-     * @return map where all "Authorization" entries are masked
+     * @param headers HTTP header map, may be {@code null}
+     * @return map where all "Authorization" entries are masked; empty map if {@code headers} is {@code null}
      */
     public static Map<String, String> sanitizeHttpHeaders(Map<String, String> headers) {
+        if (headers == null) {
+            return Map.of();
+        }
         HashMap<String, String> newHeaders = new HashMap<>(headers);
         // Iterate over all keys to find all case combinations
         newHeaders.keySet().forEach(key -> {

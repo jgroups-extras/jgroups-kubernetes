@@ -18,4 +18,9 @@ public class UtilsTest {
         Assertions.assertThat(sanitized.get("Authorization")).isEqualTo("***");
         Assertions.assertThat(sanitized.get("authorization")).isEqualTo("***");
     }
+
+    @Test
+    public void testSanitizeHttpHeadersNull() {
+        Assertions.assertThat(Utils.sanitizeHttpHeaders(null)).isEmpty();
+    }
 }
