@@ -127,6 +127,10 @@ public final class Utils {
             } catch (Throwable fail) {
                 lastFail = fail;
             }
+            if (tries == 0) {
+                // no need to sleep after the last attempt
+                break;
+            }
             try {
                 Thread.sleep(sleep);
             } catch (InterruptedException e) {
